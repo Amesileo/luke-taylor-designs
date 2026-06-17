@@ -8,9 +8,9 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "snapshot": "node scripts/snapshot.mjs",
-    "build:static": "tsc && VITE_DATA_MODE=static VITE_BASE=/luke-taylor-designs/ vite build",
+    "build:static": "tsc && VITE_DATA_MODE=static VITE_BASE=./ VITE_OUTDIR=docs vite build",
     "build:demo": "npm run snapshot && npm run build:static",
-    "preview:demo": "vite preview --base /luke-taylor-designs/"
+    "preview:demo": "vite preview --outDir docs"
   },
   "devDependencies": {
     "@types/dompurify": "^3.0.5",

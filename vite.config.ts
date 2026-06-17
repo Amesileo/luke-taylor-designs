@@ -39,7 +39,7 @@ export default defineConfig({
   },
 
   build: {
-    outDir: 'dist',
+    outDir: process.env.VITE_OUTDIR || 'dist',
     emptyOutDir: true,
 
     rollupOptions: {
