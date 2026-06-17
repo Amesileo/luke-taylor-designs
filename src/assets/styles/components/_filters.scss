@@ -1,0 +1,40 @@
+// ─── components/_filters.scss ─────────────────────────────────────
+@use "../abstracts" as *;
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.filter-chip {
+  font-family: $font-mono;
+  font-size: $fs-small;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.45rem 1rem;
+  border: 2px solid $ink-true;
+  border-radius: $radius-sm;
+  background: $paper;
+  color: $ink;
+  box-shadow: 3px 3px 0 $ink-true;
+  transition: transform $speed $ease-hover, background $speed $ease-hover,
+    color $speed $ease-hover, box-shadow $speed $ease-hover;
+
+  // Slapped-on, slightly irregular angles
+  &:nth-child(even) { transform: rotate(1.5deg); }
+  &:nth-child(odd)  { transform: rotate(-1.5deg); }
+
+  &:hover {
+    transform: rotate(0) translate(-2px, -2px);
+    box-shadow: 5px 5px 0 $accent;
+  }
+
+  &.is-active {
+    background: $ink-true;
+    color: $paper;
+    box-shadow: 3px 3px 0 $accent;
+  }
+}

@@ -1,0 +1,66 @@
+// ─── components/_forms.scss ───────────────────────────────────────
+@use "../abstracts" as *;
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    @include label;
+    color: $ink-soft;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background: $paper;
+    border: $border-heavy;
+    border-radius: $radius-sm;
+    box-shadow: 3px 3px 0 $ink-true;
+    font-family: $font-body;
+    font-size: $fs-body;
+    transition: border-color $speed $ease-hover, box-shadow $speed $ease-hover;
+
+    &::placeholder { color: $ink-faint; }
+
+    &:focus {
+      @include focus-ring;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 9rem;
+  }
+}
+
+.form-result {
+  display: none;
+  padding: 0.9rem 1.1rem;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $fs-small;
+  line-height: 1.5;
+
+  &.is-visible { display: block; }
+
+  &--success {
+    background: $color-success-bg;
+    color: $color-success;
+    border: 1px solid rgba($color-success, 0.3);
+  }
+
+  &--error {
+    background: $color-error-bg;
+    color: $color-error;
+    border: 1px solid rgba($color-error, 0.3);
+  }
+}

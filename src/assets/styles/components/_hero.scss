@@ -1,0 +1,65 @@
+// ─── components/_hero.scss ────────────────────────────────────────
+@use "../abstracts" as *;
+
+.hero {
+  @include shell;
+  padding-block: clamp(3rem, 9vw, 8rem) clamp(2rem, 5vw, 4rem);
+
+  &__eyebrow {
+    @include sticker;
+    @include label;
+    color: $ink;
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+
+    .dot {
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: $accent;
+      box-shadow: 0 0 0 0 rgba($accent, 0.5);
+      animation: pulse 2.4s infinite;
+    }
+  }
+
+  &__headline {
+    @include display($fs-hero, 800);
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  &__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: end;
+    margin-top: clamp(2rem, 5vw, 4rem);
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+
+  &__lede {
+    font-size: $fs-lede;
+    max-width: 46ch;
+    color: $ink-soft;
+
+    strong { color: $ink; }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-self: end;
+
+    @include mobile { justify-self: start; }
+  }
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba($accent, 0.5); }
+  70%  { box-shadow: 0 0 0 10px rgba($accent, 0); }
+  100% { box-shadow: 0 0 0 0 rgba($accent, 0); }
+}

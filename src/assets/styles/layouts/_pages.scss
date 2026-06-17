@@ -1,0 +1,209 @@
+// ─── layouts/_pages.scss ──────────────────────────────────────────
+@use "../abstracts" as *;
+
+main { display: block; }
+
+// Generic section wrapper
+.section {
+  @include shell;
+  padding-block: clamp(3rem, 8vw, 7rem);
+
+  &--tight { padding-block: clamp(2rem, 4vw, 3rem) clamp(4rem, 8vw, 7rem); }
+
+  &__head {
+    @include flex-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+  }
+
+  &__title {
+    font-size: $fs-h2;
+    line-height: 0.95;
+  }
+
+  &__note {
+    font-family: $font-mono;
+    font-size: $fs-small;
+    color: $ink-soft;
+
+    a {
+      color: $accent-ink;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+// ─── Page header (work / about / contact) ─────────────────────────
+.page-head {
+  @include shell;
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 3vw, 2.5rem);
+
+  &__eyebrow { margin-bottom: 1.2rem; }
+
+  &__title {
+    font-size: $fs-hero;
+    line-height: 0.9;
+    margin-bottom: 1.2rem;
+  }
+
+  &__lede {
+    font-size: $fs-lede;
+    color: $ink-soft;
+    max-width: 52ch;
+  }
+}
+
+// ─── Ethos block (home) ───────────────────────────────────────────
+.ethos {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+
+  &__index {
+    @include label;
+    color: $ink-faint;
+  }
+
+  &__statement {
+    @include display(clamp(1.8rem, 5vw, 3.6rem), 700);
+    text-transform: none;
+    max-width: 18ch;
+    line-height: 1.05;
+  }
+}
+
+// ─── About page ───────────────────────────────────────────────────
+.about {
+  &__intro {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__photo {
+    border-radius: $radius-lg;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border: $border-heavy;
+    box-shadow: $shadow-hard;
+    transform: rotate(-1.5deg);
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+
+    &--placeholder {
+      @include placeholder-fill($bg: $grad);
+    }
+  }
+
+  &__bio {
+    font-size: $fs-lede;
+    line-height: 1.7;
+    color: $ink;
+    max-width: 60ch;
+
+    p { margin-bottom: 1.2rem; }
+    strong { color: $ink; }
+  }
+
+  &__services {
+    margin-top: clamp(3rem, 6vw, 5rem);
+
+    &-label {
+      @include label;
+      color: $ink-faint;
+      margin-bottom: 1.5rem;
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+
+      @include mobile { grid-template-columns: 1fr; }
+    }
+  }
+}
+
+.service {
+  border-top: 2px solid $ink;
+  padding-top: 1rem;
+
+  &__title { font-size: $fs-h3; margin-bottom: 0.4rem; }
+  &__desc { color: $ink-soft; }
+}
+
+// ─── Contact ──────────────────────────────────────────────────────
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+
+  @include tablet { grid-template-columns: 1fr; }
+
+  &__label {
+    @include label;
+    color: $ink-faint;
+    margin-bottom: 0.4rem;
+
+    &:not(:first-child) { margin-top: 1.8rem; }
+  }
+
+  &__email {
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    @include grad-text;
+    word-break: break-word;
+  }
+
+  &__text { color: $ink-soft; }
+
+  &__social {
+    list-style: none;
+    display: flex;
+    gap: 1.2rem;
+    font-family: $font-mono;
+    font-size: $fs-small;
+
+    a:hover { color: $accent-ink; }
+  }
+}
+
+// ─── CTA band ─────────────────────────────────────────────────────
+.cta-band {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  background: $ink;
+  color: $paper;
+  border-radius: $radius-lg;
+  margin-inline: $gutter;
+  width: auto;
+  max-width: none;
+  padding: clamp(3rem, 7vw, 5rem);
+
+  &__title {
+    color: $paper;
+    font-size: $fs-h2;
+    max-width: 16ch;
+  }
+}

@@ -1,0 +1,88 @@
+// ─── base/_typography.scss ────────────────────────────────────────
+// Fonts loaded via Google Fonts <link> in each HTML head:
+//   Bricolage Grotesque (display) · Fraunces (body serif) · Space Mono (labels)
+@use "../abstracts" as *;
+
+h1, h2, h3, h4 {
+  font-family: $font-display;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h1 { font-size: $fs-h1; }
+h2 { font-size: $fs-h2; }
+h3 { font-size: $fs-h3; line-height: 1.05; }
+
+p { text-wrap: pretty; }
+
+strong, b { font-weight: 600; }
+
+a {
+  transition: color $speed $ease-hover;
+}
+
+// ─── Shared editorial helpers ─────────────────────────────────────
+
+// Pride-gradient text - used on hero accent words, page titles, ethos.
+.grad-text {
+  @include grad-text;
+}
+
+// Logo wordmark
+.wordmark {
+  font-family: $font-display;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: $ink;
+
+  span {
+    @include grad-text;
+  }
+
+  &--lg {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+}
+
+// Mono eyebrow / index label
+.eyebrow,
+.page-head__eyebrow,
+.ethos__index {
+  @include label;
+  color: $ink-faint;
+}
+
+// Pronoun sticker — slapped-on tag next to Luke's name
+.pronouns {
+  @include sticker(-3deg, $acid);
+  font-family: $font-mono;
+  font-weight: 700;
+  font-size: $fs-label;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: $ink-true;
+  vertical-align: middle;
+
+  &--lg {
+    font-size: clamp(0.8rem, 1.4vw, 1.1rem);
+    padding: 0.5rem 1rem;
+  }
+}
+
+.empty {
+  font-family: $font-body;
+  color: $ink-soft;
+  padding: $space-lg 0;
+  font-size: $fs-lede;
+
+  a {
+    color: $accent-ink;
+    text-decoration: underline;
+  }
+}

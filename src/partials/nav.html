@@ -1,0 +1,52 @@
+<!-- ─── Mobile nav bar ───────────────────────── -->
+<nav class="nav-mobile" aria-label="Mobile navigation">
+  <a href="index.html" class="nav-mobile__logo wordmark">Luke<span>Taylor</span></a>
+  <button aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span class="nav-mobile__burger"></span>
+  </button>
+</nav>
+
+<!-- ─── Slide-in menu panel ──────────────────── -->
+<div class="nav-mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="nav-mobile-menu__backdrop"></div>
+  <div class="nav-mobile-menu__panel">
+    <div class="nav-mobile-menu__header">
+      <a href="index.html" class="wordmark">Luke<span>Taylor</span></a>
+      <button class="nav-mobile-menu__close" aria-label="Close navigation menu">Close</button>
+    </div>
+    <ul class="nav-mobile-menu__links" role="list">
+      <li><a href="index.html" class="nav-mobile-menu__link"><span class="nav-mobile-menu__index">01</span>Home</a></li>
+      <li><a href="work.html" class="nav-mobile-menu__link"><span class="nav-mobile-menu__index">02</span>Work</a></li>
+      <li><a href="about.html" class="nav-mobile-menu__link"><span class="nav-mobile-menu__index">03</span>About</a></li>
+      <li><a href="contact.html" class="nav-mobile-menu__link"><span class="nav-mobile-menu__index">04</span>Contact</a></li>
+    </ul>
+    <div class="obsession obsession--menu" data-obsession-tag hidden>
+      <span class="obsession__label">Latest obsession</span>
+      <span class="obsession__value" data-obsession>Placeholder</span>
+    </div>
+    <div class="nav-mobile-menu__divider"></div>
+    <div class="nav-mobile-menu__cta"><a href="contact.html" class="button button--accent">Start a project</a></div>
+    <div class="nav-mobile-menu__contact">
+      <a href="mailto:ltt1602@gmail.com">ltt1602@gmail.com</a>
+      <span>London, UK</span>
+    </div>
+  </div>
+</div>
+
+<header>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav__left">
+      <a href="index.html" class="nav__logo wordmark" aria-label="Luke Taylor, home">Luke<span>Taylor</span></a>
+      <div class="obsession obsession--nav" data-obsession-tag hidden>
+        <span class="obsession__label">Latest obsession</span>
+        <span class="obsession__value" data-obsession>Placeholder</span>
+      </div>
+    </div>
+    <ul role="list">
+      <li><a href="work.html" class="nav__link">Work</a></li>
+      <li><a href="about.html" class="nav__link">About</a></li>
+      <li><a href="contact.html" class="nav__link">Contact</a></li>
+      <li><a href="contact.html" class="button button--accent button--sm">Start a project</a></li>
+    </ul>
+  </nav>
+</header>

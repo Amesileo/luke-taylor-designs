@@ -1,0 +1,75 @@
+// ─── _variables.scss ──────────────────────────────────────────────
+// Design tokens - the single source of truth. Bold editorial direction
+// with LGBTQ+ pride accents used sparingly (gradient for moments, not
+// the whole palette).
+
+// ─── Colour ───────────────────────────────────────────────────────
+$paper:        #f5f1ea;   // warm off-white base
+$paper-2:      #ebe3d7;   // slightly deeper panel
+$paper-3:      #e2d8c8;   // borders / hairlines
+$ink:          #17110f;   // warm near-black - primary text
+$ink-soft:     #50443d;   // secondary text
+$ink-faint:    #8c7f74;   // captions / meta
+
+$accent:       #ff2d6b;   // hot pink - primary solid accent
+$accent-ink:   #d11253;   // accessible accent for text on paper
+$acid:         #c6f035;   // acid/highlighter green - grunge clash accent
+$ink-true:     #0c0a09;   // truer black for hard borders + shadows
+
+// The pride gradient - used for type clips, underlines, the marquee and
+// one or two hero moments. Deliberately NOT a background wash.
+$grad: linear-gradient(
+  100deg,
+  #ff2d6b 0%,
+  #ff8a3d 22%,
+  #ffd23d 40%,
+  #2bd47f 60%,
+  #3da5ff 80%,
+  #9b5cff 100%
+);
+
+$color-success:      #15803d;
+$color-success-bg:   #f0fdf4;
+$color-error:        #b91c1c;
+$color-error-bg:     #fef2f2;
+
+// ─── Typography ───────────────────────────────────────────────────
+$font-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+$font-body:    "Fraunces", Georgia, "Times New Roman", serif;
+$font-mono:    "Space Mono", ui-monospace, "SFMono-Regular", monospace;
+
+// Fluid type scale - big editorial contrast
+$fs-hero:   clamp(3.2rem, 10vw, 9.5rem);
+$fs-h1:     clamp(2.6rem, 7vw, 6rem);
+$fs-h2:     clamp(2rem, 4.8vw, 4rem);
+$fs-h3:     clamp(1.3rem, 2vw, 1.85rem);
+$fs-lede:   clamp(1.15rem, 1.6vw, 1.5rem);
+$fs-body:   clamp(1rem, 1.05vw, 1.18rem);
+$fs-small:  0.9rem;
+$fs-label:  0.78rem;
+
+// ─── Spacing ──────────────────────────────────────────────────────
+$space-xs: 0.5rem;
+$space-sm: 1rem;
+$space-md: 2rem;
+$space-lg: 4rem;
+$space-xl: 8rem;
+
+$gutter:   clamp(1.5rem, 5vw, 6rem);   // page side padding
+$max-w:    1440px;                      // outer content cap
+
+// ─── Radius ───────────────────────────────────────────────────────
+// Grunge = hard edges. Corners are essentially square.
+$radius-sm:  0;
+$radius-md:  2px;
+$radius-lg:  3px;
+
+// ─── Grunge ───────────────────────────────────────────────────────
+$border-heavy: 2.5px solid $ink-true;   // chunky outlines
+$shadow-hard:  6px 6px 0 $ink-true;     // hard offset drop shadow
+
+// ─── Motion ───────────────────────────────────────────────────────
+$ease:        cubic-bezier(0.22, 1, 0.36, 1);
+$ease-hover:  cubic-bezier(0.4, 0, 0.2, 1);
+$speed:       0.24s;
+$speed-rev:   0.7s;

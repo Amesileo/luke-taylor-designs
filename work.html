@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work · Luke Taylor</title>
+  <meta name="description" content="Selected projects by Luke Taylor: branding, editorial, typography and art direction for inclusive, independent clients." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- @include "src/partials/nav.html" -->
+
+  <main>
+    <section class="page-head">
+      <p class="page-head__eyebrow">/ work</p>
+      <h1 class="page-head__title">Selected <span class="grad-text">work</span></h1>
+      <p class="page-head__lede">Identities, editorial systems and campaigns. Filter by discipline below.</p>
+    </section>
+
+    <section class="section section--tight">
+      <div id="work-filters" class="filters" aria-label="Filter work by discipline"></div>
+      <div id="work-grid" class="work-grid">
+        <div class="loader"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- @include "src/partials/footer.html" -->
+  <script type="module" src="/src/main.ts"></script>
+  <script type="module" src="/src/work.ts"></script>
+</body>
+</html>

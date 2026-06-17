@@ -1,0 +1,105 @@
+// ─── components/_cards.scss ───────────────────────────────────────
+@use "../abstracts" as *;
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  // Home featured: first card spans full width for editorial rhythm
+  &--featured .work-card:first-child {
+    grid-column: 1 / -1;
+
+    .work-card__media { aspect-ratio: 16 / 8; }
+
+    @include mobile {
+      grid-column: auto;
+      .work-card__media { aspect-ratio: 4 / 3; }
+    }
+  }
+}
+
+.work-card {
+  --accent: #{$accent};
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: $radius-md;
+    aspect-ratio: 4 / 3;
+    background: $paper-2;
+    border: $border-heavy;
+    box-shadow: $shadow-hard;
+    transition: transform $speed $ease-hover, box-shadow $speed $ease-hover;
+  }
+
+  &__index {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.7rem;
+    z-index: 2;
+    @include sticker(-3deg, $acid);
+    padding: 0.15rem 0.5rem;
+    font-family: $font-mono;
+    font-size: $fs-small;
+    font-weight: 700;
+    color: $ink-true;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s $ease;
+  }
+
+  &__placeholder {
+    @include placeholder-fill;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__title {
+    font-size: $fs-h3;
+    transition: color $speed $ease-hover;
+  }
+
+  &__tags {
+    @include label;
+    color: $ink-faint;
+  }
+
+  &__summary {
+    color: $ink-soft;
+    font-size: $fs-body;
+    max-width: 52ch;
+  }
+
+  &__cta {
+    font-family: $font-mono;
+    font-size: $fs-small;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 0.3rem;
+    transition: gap $speed $ease-hover;
+  }
+
+  // Hover state
+  &:hover &__img { transform: scale(1.05) rotate(-0.5deg); }
+  &:hover &__title { color: var(--accent); }
+  &:hover &__media {
+    transform: translate(-3px, -3px) rotate(-0.6deg);
+    box-shadow: 10px 10px 0 var(--accent);
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About · Luke Taylor</title>
+  <meta name="description" content="About Luke Taylor, a London-based graphic designer specialising in bold, inclusive, editorial design." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- @include "src/partials/nav.html" -->
+
+  <main>
+    <section class="page-head">
+      <p class="page-head__eyebrow">/ about</p>
+      <h1 class="page-head__title">Hello, I'm <span class="grad-text">Luke.</span> <span class="pronouns pronouns--lg">he/him</span></h1>
+    </section>
+
+    <section class="section about" id="about-content">
+      <div class="loader"><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="section cta-band">
+      <h2 class="cta-band__title">Got something that needs to be seen?</h2>
+      <a href="contact.html" class="button button--accent">Start a project</a>
+    </section>
+  </main>
+
+  <!-- @include "src/partials/footer.html" -->
+  <script type="module" src="/src/main.ts"></script>
+  <script type="module" src="/src/about.ts"></script>
+</body>
+</html>

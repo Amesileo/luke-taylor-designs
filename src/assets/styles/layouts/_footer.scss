@@ -1,0 +1,133 @@
+// ─── layouts/_footer.scss ─────────────────────────────────────────
+@use "../abstracts" as *;
+
+.footer {
+  margin-top: clamp(3rem, 8vw, 7rem);
+  background: $ink;
+  color: $paper;
+
+  &__marquee {
+    overflow: hidden;
+    padding-block: 1rem;
+    border-bottom: 1px solid rgba($paper, 0.15);
+  }
+
+  &__marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 30s linear infinite;
+
+    span {
+      @include display(clamp(1.6rem, 4vw, 3rem), 700);
+      white-space: nowrap;
+      padding-right: 1rem;
+      color: $paper;
+      text-transform: none;
+    }
+  }
+
+  &__inner {
+    @include shell;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.4fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-block: clamp(3rem, 6vw, 5rem);
+
+    @include tablet { grid-template-columns: 1fr 1fr; }
+    @include mobile { grid-template-columns: 1fr; }
+  }
+
+  &__brand .wordmark { color: $paper; }
+
+  &__tagline {
+    margin: 1.2rem 0;
+    color: rgba($paper, 0.7);
+    max-width: 34ch;
+  }
+
+  &__chip {
+    @include sticker(-2deg, $acid);
+    font-family: $font-mono;
+    font-size: $fs-small;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: $ink-true;
+  }
+
+  &__chip-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #2bd47f;
+  }
+
+  &__nav ul,
+  &__social {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    font-family: $font-mono;
+    font-size: $fs-small;
+
+    a { color: rgba($paper, 0.8); }
+    a:hover { color: $paper; }
+  }
+
+  &__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  &__email {
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+    color: $paper;
+    word-break: break-word;
+
+    &:hover { @include grad-text; }
+  }
+
+  &__social { flex-direction: row; gap: 1.2rem; }
+
+  &__base {
+    @include shell;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid rgba($paper, 0.15);
+    font-family: $font-mono;
+    font-size: $fs-label;
+    color: rgba($paper, 0.6);
+
+    @include mobile {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+  }
+
+  &__crafted {
+    display: block;
+    flex-shrink: 0;
+    transition: transform $speed $ease-hover, opacity $speed $ease-hover;
+    opacity: 0.85;
+
+    img {
+      height: 200px;
+      width: auto;
+
+      @include tablet { height: 140px; }
+      @include mobile { height: 96px; }
+    }
+
+    &:hover {
+      opacity: 1;
+      transform: rotate(-2deg) scale(1.04);
+    }
+  }
+}

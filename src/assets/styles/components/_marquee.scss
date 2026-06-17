@@ -1,0 +1,30 @@
+// ─── components/_marquee.scss ─────────────────────────────────────
+// Scrolling typographic banner - a key editorial / type-experiment moment.
+@use "../abstracts" as *;
+
+.marquee {
+  overflow: hidden;
+  border-block: $border-heavy;
+  padding-block: 0.7rem;
+  margin-block: clamp(2rem, 6vw, 5rem);
+  background: $ink-true;
+  transform: rotate(-1.5deg) scale(1.04);
+
+  &__track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 24s linear infinite;
+
+    span {
+      @include display(clamp(1.6rem, 4vw, 3rem), 800);
+      white-space: nowrap;
+      padding-right: 1rem;
+      text-transform: uppercase;
+      @include grad-text;
+    }
+  }
+
+  &:hover &__track {
+    animation-play-state: paused;
+  }
+}

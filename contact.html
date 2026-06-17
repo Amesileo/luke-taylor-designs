@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact · Luke Taylor</title>
+  <meta name="description" content="Start a project with Luke Taylor, London-based graphic designer for bold, inclusive, editorial work." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- @include "src/partials/nav.html" -->
+
+  <main>
+    <section class="page-head">
+      <p class="page-head__eyebrow">/ contact</p>
+      <h1 class="page-head__title">Let's make<br /><span class="grad-text">something loud.</span></h1>
+      <p class="page-head__lede">Tell me about your project, your timeline, or just say hello. I reply to everything.</p>
+    </section>
+
+    <section class="section contact">
+      <div class="contact__details">
+        <p class="contact__label">Email</p>
+        <a href="mailto:ltt1602@gmail.com" class="contact__email">ltt1602@gmail.com</a>
+        <p class="contact__label">Based in</p>
+        <p class="contact__text">London, UK. Working with clients everywhere.</p>
+        <p class="contact__label">Elsewhere</p>
+        <ul role="list" class="contact__social">
+          <li><a href="https://instagram.com/luketaylor_design" target="_blank" rel="noopener">Instagram ↗</a></li>
+          <li><a href="https://linkedin.com/in/luke-taylor-design" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+
+      <form class="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" required autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="message">Tell me about your project</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+        <button type="submit" class="button button--accent">Send message</button>
+        <div class="form-result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- @include "src/partials/footer.html" -->
+  <script type="module" src="/src/main.ts"></script>
+  <script type="module" src="/src/contact.ts"></script>
+</body>
+</html>

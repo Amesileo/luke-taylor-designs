@@ -1,0 +1,42 @@
+// ─── base/_grunge.scss ────────────────────────────────────────────
+// Texture + raw decorative helpers that give the site its grunge edge.
+@use "../abstracts" as *;
+
+// Film-grain / noise overlay across the whole viewport.
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+// Lighter grain that reads on dark (ink) blocks.
+.footer,
+.cta-band {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.14;
+    mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  > * { position: relative; z-index: 1; }
+}
+
+// ─── Glitch text ──────────────────────────────────────────────────
+// Offset chromatic shadow for a printed-misregistration feel.
+.glitch {
+  text-shadow:
+    3px 0 0 rgba($accent, 0.85),
+    -3px 0 0 rgba(#3da5ff, 0.65);
+}

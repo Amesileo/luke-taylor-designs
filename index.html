@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luke Taylor · Graphic Designer, London</title>
+  <meta name="description" content="Luke Taylor is a London-based graphic designer building bold, editorial brand identities. Proudly inclusive, typography-led, and made to be seen." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- @include "src/partials/nav.html" -->
+
+  <main>
+    <!-- ─── Hero ─────────────────────────────────────────── -->
+    <section class="hero">
+      <p class="hero__eyebrow"><span class="dot"></span>Graphic designer · London · Available for freelance</p>
+      <h1 class="hero__headline">
+        <span class="glitch">Design that<br />refuses to</span><br />
+        <span class="grad-text">whisper.</span>
+      </h1>
+      <div class="hero__meta">
+        <p class="hero__lede">
+          I'm <strong>Luke Taylor</strong> <span class="pronouns">he/him</span>. I build bold, editorial brand identities
+          for people and brands with something to say. Proudly inclusive,
+          unapologetically typographic.
+        </p>
+        <div class="hero__actions">
+          <a href="work.html" class="button button--accent">See the work</a>
+          <a href="contact.html" class="button button--ghost">Start a project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Scrolling banner ─────────────────────────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Branding ✺ Art Direction ✺ Editorial ✺ Typography ✺ Lettering ✺ Exhibition ✺Branding ✺ Editorial ✺ Typography ✺ Art Direction ✺ Packaging ✺</span>
+        <span>Branding ✺ Art Direction ✺ Editorial ✺ Typography ✺ Lettering ✺ Exhibition ✺Branding ✺ Editorial ✺ Typography ✺ Art Direction ✺ Packaging ✺</span>
+      </div>
+    </div>
+
+    <!-- ─── Featured work ────────────────────────────────── -->
+    <section class="section">
+      <div class="section__head">
+        <h2 class="section__title">Selected<br />work</h2>
+        <p class="section__note">A few recent things. <a href="work.html">See everything →</a></p>
+      </div>
+      <div id="featured-work" class="work-grid work-grid--featured" data-reveal>
+        <div class="loader"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <!-- ─── Ethos ────────────────────────────────────────── -->
+    <section class="section ethos">
+      <p class="ethos__index">/ ethos</p>
+      <p class="ethos__statement">
+        Good design makes <span class="grad-text">space for everyone.</span>
+        I work with LGBTQ+ founders, arts organisations and independents who
+        want to look like themselves. Loudly, clearly, with craft.
+      </p>
+      <a href="about.html" class="button button--ghost">More about me</a>
+    </section>
+  </main>
+
+  <!-- @include "src/partials/footer.html" -->
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

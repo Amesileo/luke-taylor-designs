@@ -1,0 +1,26 @@
+{
+  "name": "luke-taylor-designs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "snapshot": "node scripts/snapshot.mjs",
+    "build:static": "tsc && VITE_DATA_MODE=static VITE_BASE=/luke-taylor-designs/ vite build",
+    "build:demo": "npm run snapshot && npm run build:static",
+    "preview:demo": "vite preview --base /luke-taylor-designs/"
+  },
+  "devDependencies": {
+    "@types/dompurify": "^3.0.5",
+    "@types/node": "^25.9.1",
+    "sass": "^1.100.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.12"
+  },
+  "dependencies": {
+    "dompurify": "^3.4.9",
+    "marked": "^18.0.5"
+  }
+}

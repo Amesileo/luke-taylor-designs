@@ -1,0 +1,118 @@
+// ─── _mixins.scss ─────────────────────────────────────────────────
+@use "variables" as *;
+
+// ─── Layout helpers ───────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/// Constrained, padded content column used by every page section.
+@mixin shell {
+  width: 100%;
+  max-width: $max-w;
+  margin-inline: auto;
+  padding-inline: $gutter;
+}
+
+// ─── Type helpers ─────────────────────────────────────────────────
+@mixin display($size: $fs-h1, $weight: 700) {
+  font-family: $font-display;
+  font-weight: $weight;
+  font-size: $size;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+@mixin label {
+  font-family: $font-mono;
+  font-size: $fs-label;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/// Clip the pride gradient into text. Use sparingly.
+@mixin grad-text {
+  background: $grad;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/// Slapped-on sticker: chunky border, hard shadow, slight rotation.
+@mixin sticker($rotate: -2deg, $bg: $paper) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid $ink-true;
+  background: $bg;
+  padding: 0.45rem 0.85rem;
+  box-shadow: 3px 3px 0 $ink-true;
+  transform: rotate($rotate);
+}
+
+/// Empty-image fill: a bold "Placeholder" panel shown until a real image
+/// is uploaded in Strapi. Used by work cards, case-study covers, headshot.
+@mixin placeholder-fill($bg: var(--accent)) {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 2rem;
+  text-align: center;
+  background:
+    linear-gradient(135deg, rgba(#fff, 0.16), transparent),
+    $bg;
+
+  .placeholder__label {
+    @include display(clamp(1.6rem, 3.5vw, 2.8rem), 800);
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .placeholder__note {
+    font-family: $font-mono;
+    font-size: $fs-label;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #fff;
+    border: 1.5px solid rgba(#fff, 0.75);
+    padding: 0.25rem 0.6rem;
+  }
+
+  .placeholder__name {
+    font-family: $font-mono;
+    font-size: $fs-small;
+    color: rgba(#fff, 0.85);
+  }
+}
+
+// ─── Interaction ──────────────────────────────────────────────────
+@mixin hover-lift {
+  transition: transform $speed $ease-hover, box-shadow $speed $ease-hover;
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@mixin focus-ring($color: $accent) {
+  outline: none;
+  border-color: $color;
+  box-shadow: 0 0 0 3px rgba($color, 0.25);
+}
+
+// ─── Breakpoints ──────────────────────────────────────────────────
+@mixin tablet  { @media only screen and (max-width: 960px) { @content; } }
+@mixin mobile  { @media only screen and (max-width: 700px) { @content; } }
+@mixin small   { @media only screen and (max-width: 480px) { @content; } }
