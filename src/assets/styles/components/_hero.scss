@@ -3,13 +3,13 @@
 
 .hero {
   @include shell;
-  padding-block: clamp(3rem, 9vw, 8rem) clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4rem);
 
   &__eyebrow {
     @include sticker;
     @include label;
     color: $ink;
-    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+    margin-bottom: clamp(1rem, 3vw, 2rem);
 
     .dot {
       width: 0.6rem;
@@ -22,7 +22,7 @@
   }
 
   &__headline {
-    @include display($fs-hero, 800);
+    @include display(clamp(2.4rem, 6.5vw, 5.5rem), 800);
     margin: 0;
     text-transform: uppercase;
   }
@@ -32,7 +32,7 @@
     grid-template-columns: 1fr 1fr;
     gap: clamp(1.5rem, 4vw, 4rem);
     align-items: end;
-    margin-top: clamp(2rem, 5vw, 4rem);
+    margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
 
     @include mobile {
       grid-template-columns: 1fr;

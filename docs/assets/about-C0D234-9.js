@@ -1,4 +1,4 @@
-import{c as e,i as t,n}from"./main-BIQfrSsw.js";import{t as r}from"./marked.esm-Ccg6WR5l.js";async function i(){let i=document.getElementById(`about-content`);if(i)try{let a=await t(),o=e(a.headshot,`medium`),s=a.bio?n.sanitize(r.parse(a.bio)):``,c=Array.isArray(a.services)?a.services:[],l=c.length?`<div class="about__services">
+import{c as e,i as t,n}from"./main-DQbN7HF8.js";import{t as r}from"./marked.esm-Ccg6WR5l.js";async function i(){let i=document.getElementById(`about-content`);if(i)try{let a=await t(),o=e(a.headshot,`medium`),s=a.bio?n.sanitize(r.parse(a.bio)):``,c=Array.isArray(a.services)?a.services:[],l=c.length?`<div class="about__services">
            <p class="about__services-label">/ what I do</p>
            <ul role="list">
              ${c.map(e=>`
